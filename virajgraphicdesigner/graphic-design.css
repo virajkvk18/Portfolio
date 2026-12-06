@@ -1808,6 +1808,13 @@ body {
   background: #d8ff6b;
 }
 
+.form-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
+
 .form-status-msg {
   font-size: 13px;
   text-align: center;

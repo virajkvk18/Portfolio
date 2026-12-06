@@ -1,0 +1,90 @@
+/* Design studio — skin that ties this page to the Human × AI story.
+   Loaded after graphic-design.css: same type, palette, grain and 3D layer. */
+:root {
+  --ink: #07080d;
+  --ink-surface: #0d0f18;
+  --ink-card: #11131d;
+  --ink-card-hover: #171a27;
+  --paper: #f3efe4;
+  --electric: #5368ff;
+  --electric-glow: rgba(83, 104, 255, 0.4);
+  --coral: #ff6243;
+  --display-font: "Inter Tight", system-ui, sans-serif;
+  --body-font: "Inter Tight", "DM Sans", system-ui, sans-serif;
+  --pad: clamp(18px, 3.2vw, 46px);
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+html { background: #07080d; scrollbar-width: thin; scrollbar-color: #2a2f4a #07080d; }
+body { background: transparent; }
+::selection { background: #c7ff4a; color: #07080d; }
+
+/* fixed layers */
+#studio-scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+.bg-ambient { display: none; }
+body.no-webgl { background: radial-gradient(120% 90% at 70% 0%, #1a2270 0%, #07080d 60%); }
+#grain {
+  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: 0.1; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: studio-grain 0.9s steps(5) infinite;
+}
+@keyframes studio-grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -2%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
+}
+main, .site-footer { position: relative; z-index: 1; }
+
+/* brand bar: the story's mark */
+.site-header { background: rgba(7, 8, 13, 0.72); border-bottom-color: rgba(255, 255, 255, 0.07); transition: background 0.5s; }
+body[data-tone="light"] .site-header { background: rgba(7, 8, 13, 0.9); }
+.brand-name { font-family: var(--display-font); font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; }
+.brand-tag { font-family: var(--serif-font); font-style: italic; font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 14px; color: #c7ff4a; }
+.brand-tag, .brand-name { white-space: nowrap; }
+
+/* type: heavy, tight, with an italic serif riding on it */
+h1, h2, h3, .hero-headline { font-family: var(--display-font); letter-spacing: -0.04em; }
+h1, .hero-headline { font-weight: 900; }
+.section-kicker, .kicker-badge { font-family: var(--mono-font); letter-spacing: 0.14em; }
+
+/* ---------- opener ---------- */
+.studio-intro {
+  position: relative; min-height: calc(100vh - 74px); min-height: calc(100svh - 74px);
+  display: flex; align-items: center; padding: 0 var(--pad); color: #14120e; overflow: hidden;
+}
+.studio-intro-inner { width: min(56vw, 880px); }
+.studio-intro .mono { font-family: var(--mono-font); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #2a3fe0; margin-bottom: 22px; }
+.studio-title { font-family: var(--display-font); font-weight: 900; font-size: clamp(54px, 9.4vw, 160px); line-height: 0.86; letter-spacing: -0.05em; color: #14120e; }
+.studio-title i { display: block; font-family: var(--serif-font); font-style: italic; font-weight: 500; font-size: 0.44em; line-height: 1.15; letter-spacing: -0.01em; color: #d83d22; }
+.studio-sub { margin-top: 28px; max-width: 30em; font-size: clamp(15px, 1.35vw, 20px); line-height: 1.5; color: rgba(20, 18, 14, 0.74); }
+.studio-sub a { color: #2a3fe0; text-decoration: none; border-bottom: 1px solid currentColor; }
+.studio-scroll { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); font-family: var(--mono-font); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #14120e; opacity: 0.75; }
+body:not(.scene-ready):not(.no-webgl) .studio-intro { background: linear-gradient(#e9e4d6, #d9d2bf); }
+body.no-webgl .studio-intro, body.no-webgl .studio-title { color: #f3efe4; }
+body.no-webgl .studio-sub { color: rgba(243, 239, 228, 0.76); }
+
+/* ---------- closer ---------- */
+.studio-outro {
+  position: relative; min-height: 96vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: 18px; padding: 13vh var(--pad) 0; text-align: center; color: #f3efe4;
+}
+.studio-outro .mono { font-family: var(--mono-font); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #b9c6ff; }
+.studio-outro h2 { font-family: var(--display-font); font-weight: 900; font-size: clamp(32px, 4.9vw, 80px); line-height: 0.9; letter-spacing: -0.045em; text-shadow: 0 0 34px rgba(4, 5, 10, 0.6); }
+.studio-outro h2 em { font-family: var(--serif-font); font-style: italic; font-weight: 500; color: #c7ff4a; letter-spacing: -0.01em; }
+.studio-outro-link {
+  margin-top: auto; margin-bottom: 9vh; display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px;
+  font-family: var(--display-font); font-weight: 700; font-size: 15px; text-decoration: none; color: #07080d; background: #f3efe4; transition: background 0.3s, transform 0.3s var(--ease);
+}
+.studio-outro-link:hover { background: #c7ff4a; transform: translateY(-2px); }
+
+/* panels sit on the sky like glass */
+.design-lab-section { background: rgba(9, 10, 16, 0.5); }
+.contact-section { background: linear-gradient(rgba(7, 8, 13, 0), rgba(7, 8, 13, 0.82) 22%); }
+.site-footer { background: rgba(7, 8, 13, 0.86); }
+
+@media (max-width: 860px) {
+  .studio-intro { align-items: flex-start; padding-top: 9vh; min-height: calc(100svh - 62px); }
+  .studio-intro-inner { width: 100%; }
+  .studio-title { font-size: clamp(46px, 14.5vw, 96px); }
+  .studio-outro { min-height: 88vh; padding-top: 9vh; }
+  .brand-tag { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { #grain { animation: none; } }

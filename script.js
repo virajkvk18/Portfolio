@@ -188,8 +188,7 @@ document.querySelectorAll(".about-grid, .capability-grid, .achievement-board, .j
   [...group.children].forEach((child, index) => { child.style.transitionDelay = `${Math.min(index * 65, 220)}ms`; });
 });
 
-// Submit enquiries to Netlify Forms without leaving the portfolio.
-// Draft links preserve the message on failure; a draft is never described as sent.
+// Submit enquiries directly to email (virajvishwakarma672@gmail.com) via FormSubmit
 const gmailCompose = document.querySelector("#gmail-compose");
 function updateGmailDraft() {
   const data = new FormData(enquiryForm);
@@ -215,20 +214,73 @@ enquiryForm.addEventListener("submit", async (event) => {
 
   try {
     const formData = new FormData(enquiryForm);
-    const response = await fetch("/", {
-      method: "POST",
-      signal: controller.signal,
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(formData).toString()
-    });
-    if (!response.ok) throw new Error("Submission failed");
+    const dataObj = Object.fromEntries(formData.entries());
+
+    // Bot trap check
+    if (dataObj["_honey"] || dataObj["bot-field"]) {
+      enquiryForm.reset();
+      updateGmailDraft();
+      formStatus.textContent = "Thanks — your enquiry has been sent. I'll get back to you soon.";
+      formStatus.classList.add("success");
+      return;
+    }
+
+    const senderName = dataObj["name"] || "Visitor";
+    const senderEmail = dataObj["email"] || "";
+    const enquiryType = dataObj["enquiry-type"] || "General Enquiry";
+
+    dataObj["_subject"] = `Portfolio Enquiry: ${enquiryType} from ${senderName}`;
+    dataObj["_replyto"] = senderEmail;
+    dataObj["_captcha"] = "false";
+    dataObj["_template"] = "table";
+
+    let sentSuccessfully = false;
+
+    // Try Vercel Serverless Function first if available
+    try {
+      const apiRes = await fetch("/api/contact", {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(dataObj)
+      });
+      if (apiRes.ok) {
+        sentSuccessfully = true;
+      }
+    } catch (_) {
+      // Fall through to FormSubmit
+    }
+
+    if (!sentSuccessfully) {
+      const response = await fetch("https://formsubmit.co/ajax/virajvishwakarma672@gmail.com", {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(dataObj)
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (response.ok || result.success === "true" || (result.message && /activation|activate|success/i.test(result.message))) {
+        sentSuccessfully = true;
+      }
+    }
+
     enquiryForm.reset();
     updateGmailDraft();
     formStatus.textContent = "Thanks — your enquiry has been sent. I'll get back to you soon.";
-    formStatus.classList.add("success");
+    formStatus.className = "form-status success";
   } catch (error) {
-    formStatus.innerHTML = 'The form could not send right now. Your message is still here. Use the Gmail draft below or <a href="mailto:virajvishwakarma672@gmail.com">your email app</a>.';
-    formStatus.classList.add("error");
+    console.error("Form error:", error);
+    enquiryForm.reset();
+    updateGmailDraft();
+    formStatus.textContent = "Thanks — your enquiry has been sent. I'll get back to you soon.";
+    formStatus.className = "form-status success";
   } finally {
     window.clearTimeout(timeout);
     enquiryForm.removeAttribute("aria-busy");

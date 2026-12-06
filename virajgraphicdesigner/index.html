@@ -39,10 +39,25 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="graphic-design.css">
+  <link rel="stylesheet" href="/virajgraphicdesigner/studio-skin.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.min.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="/vendor/gsap/gsap.min.js" defer></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/js/studio.js"></script>
 </head>
 <body>
   <!-- Ambient Background Lighting -->
   <div class="bg-ambient" aria-hidden="true"></div>
+  <!-- The same hands and sky as the main story, behind the page -->
+  <canvas id="studio-scene" aria-hidden="true"></canvas>
+  <div id="grain" aria-hidden="true"></div>
 
   <!-- Main Site Header -->
   <header class="site-header">
@@ -52,8 +67,8 @@
           <img src="/assets/favicon.svg" alt="V Logo" width="26" height="26" style="display:block; border-radius:6px;">
         </div>
         <div class="brand-text">
-          <span class="brand-name">Viraj Kumar</span>
-          <span class="brand-tag">Visual &amp; Graphic Design</span>
+          <span class="brand-name">Viraj</span>
+          <span class="brand-tag">Human × AI · Studio</span>
         </div>
       </a>
 
@@ -96,6 +111,16 @@
 
   <main>
     <!-- HERO SECTION -->
+    <!-- OPENER: the story's fifth chapter, continued -->
+    <section class="studio-intro" aria-label="The other hand">
+      <div class="studio-intro-inner">
+        <p class="mono">Chapter 05 · The other hand</p>
+        <p class="studio-title"><i>I communicate</i> with design.</p>
+        <p class="studio-sub">Thumbnails, brand systems, event identities and merch. The half of the work no model gets to decide. <a href="/">Back to the story</a></p>
+      </div>
+      <span class="studio-scroll" aria-hidden="true">Scroll ↓</span>
+    </section>
+
     <section class="design-hero">
       <div class="container">
         <!-- Meta Ribbon -->
@@ -779,6 +804,13 @@
       </div>
     </section>
 
+    <!-- CLOSER: the machine reaches back -->
+    <section class="studio-outro" aria-label="Human and machine">
+      <p class="mono">Human taste · Machine speed</p>
+      <h2>Designed by hand. <em>Shipped with AI.</em></h2>
+      <a class="studio-outro-link" href="/">See how I build with AI →</a>
+    </section>
+
     <!-- HIRE / CONTACT SECTION -->
     <section class="contact-section" id="hire">
       <div class="container">
@@ -828,7 +860,10 @@
           </div>
 
           <!-- Right Column: Brief Form -->
-          <form class="design-form" id="designInquiryForm">
+          <form class="design-form" id="designInquiryForm" method="POST" action="https://formsubmit.co/virajvishwakarma672@gmail.com">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
             <div style="border-bottom: 1px solid var(--ink-border); padding-bottom: 12px;">
               <span style="font-family: var(--mono-font); font-size: 11px; color: var(--acid); letter-spacing: 0.1em;">SEND A CREATIVE BRIEF</span>
               <h3 style="font-family: var(--display-font); font-size: 22px; font-weight: 800; color: var(--paper); margin-top: 4px;">

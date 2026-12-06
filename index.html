@@ -3,407 +3,202 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ded8c8">
-  <meta name="description" content="Portfolio of Viraj Kumar Vishwakarma — AI/ML Engineer, Full-Stack Builder, and Visual Designer. Creative & Visual Design Intern at Growth Square.">
-  
-  <!-- Open Graph / WhatsApp / LinkedIn / Facebook -->
-  <meta property="og:title" content="Viraj Kumar Vishwakarma — AI/ML Engineer & Visual Designer">
-  <meta property="og:description" content="Creative & Visual Design Intern @ Growth Square. 150+ YouTube Thumbnails, applied AI/ML systems, and brand identities.">
+  <meta name="theme-color" content="#0b0c12">
+  <title>Viraj Kumar Vishwakarma — Human × AI</title>
+  <meta name="description" content="Portfolio of Viraj Kumar Vishwakarma — AI/ML Engineer, Full-Stack Builder, and Visual Designer. AI won't take your job. A person who works with AI will.">
+
+  <meta property="og:title" content="Viraj Kumar Vishwakarma — Human × AI">
+  <meta property="og:description" content="AI/ML engineer, full-stack builder and visual designer. One scroll about working with AI instead of fearing it.">
   <meta property="og:image" content="https://viraj-pi.vercel.app/assets/og-cover-main.png">
-  <meta property="og:image:secure_url" content="https://viraj-pi.vercel.app/assets/og-cover-main.png">
-  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Viraj Kumar Vishwakarma — Engineer & Visual Designer Portfolio Cover">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://viraj-pi.vercel.app/">
-
-  <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Viraj Kumar Vishwakarma — AI/ML Engineer & Visual Designer">
-  <meta name="twitter:description" content="Creative & Visual Design Intern @ Growth Square. 150+ YouTube Thumbnails, applied AI/ML systems, and brand identities.">
+  <meta name="twitter:title" content="Viraj Kumar Vishwakarma — Human × AI">
   <meta name="twitter:image" content="https://viraj-pi.vercel.app/assets/og-cover-main.png">
   <meta name="twitter:creator" content="@virajkvk">
-
   <link rel="canonical" href="https://viraj-pi.vercel.app/">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Modern Favicons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/assets/favicon-16x16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="studio.css">
-  <title>Viraj Kumar Vishwakarma — Engineer & Visual Designer</title>
+
+  <link rel="stylesheet" href="css/experience.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.min.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#about">Skip to content</a>
+<body class="is-booting is-gated is-locked">
+  <a class="skip" href="#contact">Skip to contact</a>
 
-  <div class="intro-loader" aria-hidden="true">
-    <div class="intro-word"><span>V</span><span>I</span><span>R</span><span>A</span><span>J</span></div>
-    <div class="intro-progress"><span></span></div>
-    <p>CODE / DESIGN / CULTURE</p>
-  </div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="veil" aria-hidden="true"></div>
+  <div id="grain" aria-hidden="true"></div>
 
-  <div class="scroll-progress" aria-hidden="true"></div>
-
-  <header class="hero" id="home">
-    <nav class="hero-nav" aria-label="Primary navigation">
-      <div class="nav-group">
-        <a href="#home">Home</a><i></i>
-        <a href="#about">About me</a><i></i>
-        <a href="#projects">Projects</a>
-      </div>
-      <div class="nav-group nav-group-right">
-        <a href="/virajgraphicdesigner/" style="color:var(--blue); font-weight:800;">Graphic Design ↗</a><i></i>
-        <a href="#capabilities">Capabilities</a><i></i>
-        <a href="#journey">Journey</a><i></i>
-        <a href="#contact">Contact</a>
-      </div>
-      <button class="mobile-menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  <header id="brand">
+    <a class="brand-mark" href="/" aria-label="Viraj, home">VIRAJ <em>Human × AI</em></a>
+    <nav aria-label="Other pages">
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <a href="/virajgraphicdesigner/">Design studio ↗</a>
+      <a href="#contact">Contact</a>
     </nav>
-
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-      <a href="#about">About me <span>01</span></a>
-      <a href="#projects">Projects <span>02</span></a>
-      <a href="/virajgraphicdesigner/" style="color:var(--acid);">Graphic Design Portfolio <span>✳ NEW</span></a>
-      <a href="#capabilities">Capabilities <span>03</span></a>
-      <a href="#design">Design studio <span>04</span></a>
-      <a href="#journey">Journey <span>05</span></a>
-      <a href="#contact">Contact <span>06</span></a>
-    </nav>
-
-    <div class="hero-name" aria-hidden="true"><span>V</span><span>I</span><span>R</span><span>A</span><span>J</span></div>
-
-    <div class="hero-portrait" aria-label="Portrait of Viraj Kumar Vishwakarma">
-      <img src="assets/viraj-portrait-2026.png" alt="Viraj Kumar Vishwakarma wearing a black shirt" width="1203" height="1308" fetchpriority="high">
-    </div>
-
-    <div class="hero-chip hero-chip-left">
-      <div class="chip-symbol">AI</div>
-      <div><strong>12+</strong><span>Products &<br>experiments</span></div>
-    </div>
-
-    <div class="hero-chip hero-chip-bottom">
-      <strong>190+</strong><span>Problems solved<br>across platforms</span>
-    </div>
-
-    <div class="hero-traits" aria-label="Professional qualities">
-      <span>● Curious</span><span>✦ Analytical</span><span>◆ Reliable</span><span>⬢ Builder</span><span>✱ Intentional</span>
-    </div>
-
-    <div class="hero-summary">
-      <p>Engineering the experience. Designing the feeling. I bring code, visual storytelling, and a builder’s curiosity together.</p>
-    </div>
-
-    <div class="hero-title-block">
-      <p>AI/ML ENGINEER × VISUAL DESIGNER</p>
-      <h1>AI, Built<br>to Matter.</h1>
-      <div class="hero-actions">
-        <a href="#projects">See my work <span>↘</span></a>
-        <a href="/virajgraphicdesigner/" style="background:var(--ink); color:var(--acid); border-color:var(--ink);">Graphic Design Page <span>✳</span></a>
-        <a href="#design">Design studio <span>↘</span></a>
-      </div>
-    </div>
-
-    <a class="hero-status" href="#experience"><span></span> Currently designing at Growth Square ↘</a>
   </header>
 
-  <main class="portfolio-body">
-    <aside class="profile-rail" aria-label="Portfolio sidebar">
-      <div class="rail-brand">
-        <strong>VIRAJ<sup>®</sup></strong>
-        <div class="rail-socials"><a href="https://github.com/virajkvk18" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a><a href="https://www.linkedin.com/in/viraj-kumar-vishwakarma-607a5533b/" target="_blank" rel="noreferrer" aria-label="LinkedIn">IN</a></div>
-      </div>
-      <p class="rail-intro">AI/ML engineer, full-stack builder, and graphic designer. Thoughtful systems. Distinctive visuals. One curious mind.</p>
-      <div class="rail-stats"><div><strong>190+</strong><span>DSA problems</span></div><div><strong>5</strong><span>Podiums &amp; finals</span></div></div>
-      <nav class="rail-nav" aria-label="Section navigation">
-        <a class="active" href="#about"><span>●</span>About me</a>
-        <a href="#projects"><span>◼</span>Projects</a>
-        <a href="/virajgraphicdesigner/" style="color:var(--blue); font-weight:700;"><span>✳</span>Graphic Design ↗</a>
-        <a href="#capabilities"><span>◒</span>Capabilities</a>
-        <a href="#design"><span>✳</span>Design studio</a>
-        <a href="#journey"><span>✦</span>Journey</a>
-        <a href="#contact"><span>↗</span>Contact</a>
-      </nav>
-      <div class="rail-links"><a href="mailto:virajvishwakarma672@gmail.com">virajvishwakarma672@gmail.com</a></div>
-      <a class="rail-cta" href="#contact">Let's build something <span>↗</span></a>
-    </aside>
-
-    <div class="content-column">
-      <section class="about section" id="about">
-        <div class="section-kicker">START CURIOUS. BUILD USEFUL.</div>
-        <div class="section-intro">
-          <h2>About Me <span>(&)</span><br>How I Build</h2>
-          <p>I'm a second-year Computer Science undergraduate specializing in AI & Machine Learning. What started as curiosity about how software works has become a habit of building complete products—from data and models to APIs and interfaces.</p>
-        </div>
-
-        <div class="about-snapshot">
-          <div class="snapshot-copy">
-            <span>HOW I APPROACH A PROBLEM</span>
-            <p>I enjoy taking an unclear idea, finding the real user problem, and turning it into something people can understand and use. I move comfortably between research, product thinking, engineering, and visual polish.</p>
-          </div>
-          <div class="about-facts" aria-label="Quick facts about Viraj">
-            <div><strong>Jabalpur</strong><span>Based in India</span></div>
-            <div><strong>2024—28</strong><span>B.Tech CSE</span></div>
-            <div><strong>Code × Design</strong><span>Core direction</span></div>
-          </div>
-        </div>
-
-
-        <article class="experience-card" id="experience" aria-labelledby="experience-title">
-          <div class="experience-top"><span class="live-label"><i></i> CURRENTLY IN THE MIX</span><span>EXPERIENCE / 01</span></div>
-          <div class="experience-main">
-            <a class="growth-mark" href="https://www.growthsq.in/" target="_blank" rel="noreferrer" aria-label="Visit Growth Square"><img src="assets/growthsquare-logo.png" alt="Growth Square" width="126" height="126" loading="lazy"></a>
-            <div><p class="experience-company">Growth Square <span>↗</span></p><h3 id="experience-title">Creative &amp; Visual<br>Design Intern<span class="accent-dot">.</span></h3></div>
-            <div class="experience-stamp" aria-hidden="true">MAKE<br>IT<br><em>MOVE ↗</em></div>
-          </div>
-          <div class="experience-bottom"><p>Graphic design meets a community of builders. Bringing a visual-design perspective to Growth Square, a builder-first community helping students turn ideas into real products.</p><a href="https://www.growthsq.in/" target="_blank" rel="noreferrer">Meet the community <span>↗</span></a></div>
-          <div class="experience-tags"><span>Graphic design</span><span>Visual storytelling</span><span>Builder culture</span></div>
-        </article>
-
-        <div class="about-grid">
-          <article class="story-card story-card-main">
-            <span class="story-year">NOW</span>
-            <h3>Turning intelligence into products</h3>
-            <p>I work where applied AI meets dependable software: retrieval systems, agent workflows, backend platforms, analytics, and the interfaces that make them useful.</p>
-            <div class="about-focus" aria-label="Current focus areas"><span>Useful AI</span><span>Full-stack systems</span><span>Clear interfaces</span><span>Continuous learning</span></div>
-            <div class="story-meta"><span>@viraj</span><span>Jabalpur, India</span></div>
-          </article>
-          <article class="story-card">
-            <span class="story-year">'24</span>
-            <h3>The engineering foundation</h3>
-            <p>Started my B.Tech in Computer Science, focusing on AI/ML while strengthening algorithms, DBMS, operating systems, and software design.</p>
-            <div class="story-meta"><span>@education</span><span>2024—2028</span></div>
-          </article>
-          <article class="story-card story-card-accent">
-            <span class="story-year">'26</span>
-            <h3>Building on national stages</h3>
-            <p>Converted hackathon briefs into working AI products, earning a 1st place, a 3rd Runner-Up finish, and multiple national finalist selections.</p>
-            <div class="story-meta"><span>@competitions</span><span>Learn by shipping</span></div>
-          </article>
-        </div>
-
-      </section>
-
-      <section class="projects section section-dark" id="projects">
-        <div class="section-kicker">SELECTED WORK</div>
-        <div class="section-intro">
-          <h2>Built with Code,<br>Made to Matter</h2>
-          <p>Products across AI, civic technology, career intelligence, sustainability, analytics, and real client work—each built around a clear problem.</p>
-        </div>
-
-        <div class="project-deck" data-drag-scroll tabindex="0" aria-label="Selected projects. Scroll horizontally to explore.">
-          <article class="work-card work-card-weburate">
-            <div class="work-top"><span>01</span><div><span>Venture</span><span>Web Development</span><span>In Progress</span></div></div>
-            <div class="weburate-visual" aria-hidden="true"><strong>W</strong><div><span>PLAN</span><span>DESIGN</span><span>BUILD</span><span>LAUNCH</span></div><i></i></div>
-            <div class="work-copy"><h3>Weburate</h3><p>A practical web-development studio helping small businesses and professionals build clear, mobile-friendly websites.</p></div>
-            <div class="co-builder">Currently building with <a href="https://www.linkedin.com/in/aanya1407/" target="_blank" rel="noreferrer">Aanya Jain ↗</a></div>
-            <div class="work-links"><a href="https://weburate.online/" target="_blank" rel="noreferrer">Visit Weburate ↗</a></div>
-          </article>
-
-          <article class="work-card work-card-city">
-            <div class="work-top"><span>02</span><div><span>AI</span><span>Web3</span><span>TypeScript</span></div></div>
-            <div class="work-image project-thumbnail"><img src="assets/manumom-thumbnail.png" alt="CityPramaan public accountability portal and role-based dashboard" width="1586" height="992" loading="lazy" decoding="async"></div>
-            <div class="work-copy"><h3>CityPramaan</h3><p>AI + Web3 civic accountability for reporting issues, verifying repairs, and preserving public proof.</p></div>
-            <div class="work-links"><a href="https://city-pramaan.vercel.app" target="_blank" rel="noreferrer">Live ↗</a><a href="https://github.com/virajkvk18/CityPramaan" target="_blank" rel="noreferrer">Code ↗</a></div>
-          </article>
-
-          <article class="work-card work-card-bakery">
-            <div class="work-top"><span>03</span><div><span>Client</span><span>Local SEO</span><span>Responsive</span></div></div>
-            <div class="work-image project-thumbnail"><img src="assets/citypramaan-thumbnail.png" alt="Manu's Mom's Cake premium bakery website presentation" width="1586" height="992" loading="lazy" decoding="async"></div>
-            <div class="work-copy"><h3>Manu's Mom's Cake</h3><p>A warm, ordering-focused web presence for a 100% eggless home bakery in Jabalpur.</p></div>
-            <div class="work-links"><a href="https://manumomscake.in/" target="_blank" rel="noreferrer">Visit website ↗</a></div>
-          </article>
-
-          <article class="work-card work-card-skill">
-            <div class="work-top"><span>04</span><div><span>LLMs</span><span>ATS</span><span>JavaScript</span></div></div>
-            <div class="work-image project-thumbnail"><img src="assets/skillworth-thumbnail.png" alt="SkillWorth AI career roadmap and resume analysis dashboard" width="1586" height="992" loading="lazy" decoding="async"></div>
-            <div class="work-copy"><h3>SkillWorth.exe</h3><p>An AI career architect with ATS scoring, industry mapping, and a guided mentor experience.</p></div>
-            <div class="work-links"><a href="https://skill-worth-woad.vercel.app" target="_blank" rel="noreferrer">Live ↗</a><a href="https://github.com/virajkvk18/SkillWorth" target="_blank" rel="noreferrer">Code ↗</a></div>
-          </article>
-
-          <article class="work-card work-card-anomaly">
-            <div class="work-top"><span>05</span><div><span>Python</span><span>ML</span><span>Streamlit</span></div></div>
-            <div class="chart-visual" aria-hidden="true"><span style="--h:22%"></span><span style="--h:40%"></span><span style="--h:33%"></span><span class="anomaly" style="--h:82%"></span><span style="--h:48%"></span><span style="--h:56%"></span><i>ANOMALY</i></div>
-            <div class="work-copy"><h3>Anomaly AI</h3><p>Isolation Forest analysis for uploaded datasets and real-time system metrics.</p></div>
-            <div class="work-links"><a href="https://github.com/virajkvk18/AI_anomaly_detection_app" target="_blank" rel="noreferrer">Explore code ↗</a></div>
-          </article>
-
-          <article class="work-card work-card-waste">
-            <div class="work-top"><span>06</span><div><span>Next.js</span><span>TensorFlow.js</span><span>Firebase</span></div></div>
-            <div class="eco-visual" aria-hidden="true"><span>♻</span><i></i><b>SCAN / SORT / REWARD</b></div>
-            <div class="work-copy"><h3>EcoSmart Bin</h3><p>Computer vision for e-waste recognition, recycling rewards, and nearby smart-bin discovery.</p></div>
-            <div class="work-links"><a href="https://github.com/virajkvk18/smart-waste-website" target="_blank" rel="noreferrer">Explore code ↗</a></div>
-          </article>
-
-          <article class="work-card work-card-dabbadoc">
-            <div class="work-top"><span>07</span><div><span>HealthTech</span><span>AI</span><span>Next.js</span></div></div>
-            <div class="product-visual product-visual-label" aria-hidden="true"><span>LABEL</span><strong>?</strong><div><i></i><i></i><i></i><i></i></div><b>SCAN · CHECK · SWAP</b></div>
-            <div class="work-copy"><h3>DabbaDoc</h3><p>Preventive food intelligence that turns labels and receipts into clear nutrition checks, additive alerts, and healthier Indian alternatives.</p></div>
-            <div class="work-links"><a href="https://lnkd.in/dXAg2W46" target="_blank" rel="noreferrer">Live product ↗</a></div>
-          </article>
-
-          <article class="work-card work-card-learnlens">
-            <div class="work-top"><span>08</span><div><span>EdTech</span><span>RAG</span><span>Gemini</span></div></div>
-            <div class="product-visual product-visual-learn" aria-hidden="true"><span>LECTURE / 01:42:18</span><strong>LL</strong><div><i>ASK</i><i>RECALL</i><i>REVIEW</i></div><b>CONTEXT, NOT REWATCHING</b></div>
-            <div class="work-copy"><h3>LearnLens</h3><p>An AI companion inside LMS video players with contextual Q&amp;A, smart summaries, concept navigation, and spaced-repetition quizzes.</p></div>
-            <div class="work-links"><span>TIT Srijan · 3rd Runner-Up</span></div>
-          </article>
-
-          <article class="work-card work-card-sealpay">
-            <div class="work-top"><span>09</span><div><span>Web3</span><span>Escrow</span><span>AI</span></div></div>
-            <div class="product-visual product-visual-seal" aria-hidden="true"><span>DEAL #024</span><strong>LOCKED</strong><div><i></i><i></i><i></i></div><b>FUND → PROOF → RELEASE</b></div>
-            <div class="work-copy"><h3>SealPay</h3><p>AI + blockchain escrow for safer freelancer and vendor payments through fund locking, proof submission, and transparent deal tracking.</p></div>
-            <div class="work-links"><span>Global Buildathon Finalist</span></div>
-          </article>
-
-          <article class="work-card work-card-chunav">
-            <div class="work-top"><span>10</span><div><span>CivicTech</span><span>Gemini</span><span>11 Languages</span></div></div>
-            <div class="product-visual product-visual-chunav" aria-hidden="true"><span>भारत</span><strong>✓</strong><div><i>01</i><i>02</i><i>03</i><i>04</i></div><b>UNDERSTAND · REGISTER · VOTE</b></div>
-            <div class="work-copy"><h3>Bharat Chunav Mitra</h3><p>An accessible multilingual election guide with explainers, a voter-registration wizard, civic learning tools, and a Gemini assistant.</p></div>
-            <div class="work-links"><a href="https://chunav-mitra.vercel.app" target="_blank" rel="noreferrer">Live ↗</a><a href="https://lnkd.in/giK2J6A4" target="_blank" rel="noreferrer">Code ↗</a></div>
-          </article>
-
-          <article class="work-card work-card-earniq">
-            <div class="work-top"><span>11</span><div><span>FinTech</span><span>Gemini</span><span>Base</span></div></div>
-            <div class="product-visual product-visual-earn" aria-hidden="true"><span>ANSWER SCORE</span><strong>≥75</strong><div><i>XP</i><i>USDC</i></div><b>LEARN → VERIFY → REWARD</b></div>
-            <div class="work-copy"><h3>EarnIQ</h3><p>An AI quiz platform where Gemini evaluates answers and qualifying learners receive policy-controlled USDC rewards on Base.</p></div>
-            <div class="work-links"><a href="https://lnkd.in/geJfShT9" target="_blank" rel="noreferrer">Live demo ↗</a></div>
-          </article>
-
-          <article class="work-card work-card-medtriage">
-            <div class="work-top"><span>12</span><div><span>Healthcare</span><span>Agents</span><span>PyTorch</span></div></div>
-            <div class="product-visual product-visual-med" aria-hidden="true"><span>TRIAGE QUEUE</span><strong>AI</strong><div><i>P1</i><i>P2</i><i>P3</i></div><b>PRIORITIZE · CHECK · CITE</b></div>
-            <div class="work-copy"><h3>MedTriage</h3><p>A clinical reasoning sandbox for patient prioritization, drug-interaction checks, and evidence-backed decisions under time constraints.</p></div>
-            <div class="work-links"><a href="https://lnkd.in/gaJ5q82S" target="_blank" rel="noreferrer">Explore project ↗</a></div>
-          </article>
-        </div>
-
-        <div class="deck-instruction"><span>DRAG</span><i></i><span>SCROLL</span><a href="https://github.com/virajkvk18?tab=repositories" target="_blank" rel="noreferrer">All repositories ↗</a></div>
-      </section>
-
-      <section class="capabilities section" id="capabilities">
-        <div class="section-kicker">WHAT I BRING</div>
-        <div class="capability-statement">
-          <h2>Engineering, intelligence, and <span class="word-chip">visual design</span> combined—turning complex ideas into <span class="word-chip word-chip-dark">useful systems</span> that feel clear and dependable.</h2>
-        </div>
-
-        <div class="capability-grid">
-          <article><span>01</span><div class="cap-icon">◎</div><h3>Applied AI & ML</h3><p>RAG pipelines, multi-agent systems, model evaluation, embeddings, and intelligent decision workflows.</p><div class="mini-tags"><span>LangChain</span><span>PyTorch</span><span>FAISS</span></div></article>
-          <article><span>02</span><div class="cap-icon">⌁</div><h3>Backend Systems</h3><p>Reliable APIs, async workflows, authentication, real-time features, and service architecture.</p><div class="mini-tags"><span>FastAPI</span><span>Node.js</span><span>PostgreSQL</span></div></article>
-          <article><span>03</span><div class="cap-icon">▦</div><h3>Product Frontends</h3><p>Responsive interfaces that translate complex functionality into straightforward experiences.</p><div class="mini-tags"><span>Next.js</span><span>React</span><span>TypeScript</span></div></article>
-          <article><span>04</span><div class="cap-icon">↗</div><h3>Data & Delivery</h3><p>Analytics, data pipelines, containers, observability, and automated deployment practices.</p><div class="mini-tags"><span>Redis</span><span>Docker</span><span>GitHub Actions</span></div></article>
-          <article class="design-capability"><span>05</span><div class="cap-icon">✳</div><h3>Graphic &amp; Visual Design</h3><p>Event identities, expressive typography, social campaigns, and cohesive visual systems—from the first poster to the last detail.</p><div class="mini-tags"><span>Figma</span><span>Illustrator</span><span>Photoshop</span></div><div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:20px;"><a class="capability-link" href="/virajgraphicdesigner/" style="font-weight:800; color:var(--blue); border-bottom:2px solid;">Dedicated Graphic Design Portfolio Page ↗</a><a class="capability-link" href="#design">Step inside the design studio ↘</a></div></article>
-        </div>
-
-        <div class="stack-ticker" aria-label="Technology stack"><div><span>PYTHON</span><i></i><span>LANGCHAIN</span><i></i><span>FASTAPI</span><i></i><span>NEXT.JS</span><i></i><span>PYTORCH</span><i></i><span>POSTGRESQL</span><i></i><span>DOCKER</span><i></i><span>RAG</span><i></i><span aria-hidden="true">PYTHON</span><i></i><span aria-hidden="true">LANGCHAIN</span><i></i><span aria-hidden="true">FASTAPI</span><i></i><span aria-hidden="true">NEXT.JS</span><i></i><span aria-hidden="true">PYTORCH</span><i></i><span aria-hidden="true">POSTGRESQL</span><i></i><span aria-hidden="true">DOCKER</span><i></i><span aria-hidden="true">RAG</span><i></i></div></div>
-      </section>
-
-
-      <section class="design-studio section" id="design" aria-labelledby="design-title">
-        <div class="studio-eyebrow"><span class="section-kicker">THE OTHER SIDE OF MY BRAIN</span><button class="motion-toggle" type="button" aria-pressed="false">Pause motion <span>Ⅱ</span></button></div>
-
-        <div class="studio-graphic-banner" style="margin: 24px 0 10px; padding: 18px 22px; background: rgba(83, 104, 255, 0.12); border: 1px solid rgba(83, 104, 255, 0.35); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
-          <div>
-            <strong style="color: var(--acid); font-size: 13px; display: block; letter-spacing: 0.05em;">HIRING FOR GRAPHIC DESIGN SPECIFICALLY?</strong>
-            <span style="font-size: 12px; color: #d0cbbf;">Explore my dedicated interactive Graphic Design Portfolio with brand systems, packaging, posters, and full client case studies.</span>
-          </div>
-          <a href="/virajgraphicdesigner/" style="display: inline-flex; align-items: center; gap: 6px; background: var(--acid); color: var(--ink); font-weight: 800; font-size: 12px; padding: 10px 18px; border-radius: 30px; text-decoration: none;">
-            Open Graphic Design Portfolio ↗
-          </a>
-        </div>
-
-        <div class="studio-heading"><h2 id="design-title">Less ordinary.<br>More <em>identity.</em><span class="studio-asterisk" aria-hidden="true">✳</span></h2><p>I build with code.<br>I communicate with design.<br><span>Posters, event systems, social campaigns, and graphics with a point of view.</span></p></div>
-        <div class="concept-topline"><span>01 / EVENT IDENTITY SYSTEM</span><span class="concept-label">SELF-DIRECTED CONCEPT · NOT CLIENT WORK</span></div>
-        <div class="concept-board" data-palette="electric">
-          <div class="concept-poster" role="img" aria-label="After Hours concept event poster, with bold stacked typography and a geometric orbital graphic">
-            <div class="poster-micro"><span>AN INDEPENDENT<br>CREATIVE GATHERING</span><span>EDITION<br>001 ↗</span></div>
-            <strong class="poster-title">AFTER<br><span>HOURS</span><span class="poster-period">®</span></strong>
-            <div class="orbital-art" aria-hidden="true"><i></i><i></i><i></i><b>✳</b></div>
-            <div class="poster-footer"><span>IDEAS DON'T<br>CLOCK OUT.</span><span>DESIGN / SOUND / CULTURE<br>CONCEPT SERIES — 01</span></div>
-          </div>
-          <div class="concept-collateral">
-            <div class="social-tile" role="img" aria-label="Matching social announcement: Make some noise"><span>AFTER HOURS / SOCIAL 01</span><strong>MAKE<br>SOME<br><em>NOISE.</em></strong><b aria-hidden="true">↗</b><small>GOOD IDEAS DESERVE TO BE SEEN.</small></div>
-            <div class="event-pass" role="img" aria-label="Matching All Access event pass"><div><span>AFTER HOURS®</span><strong>ALL<br>ACCESS</strong><small>CREATIVE / 001</small></div><div class="pass-strip"><span>CONCEPT PASS</span><i aria-hidden="true"></i><b>AH—001</b></div></div>
-          </div>
-        </div>
-        <div class="concept-controls"><div><h3>One idea. A whole visual world.</h3><p>A fictional creative event, explored through a poster, social tile, and access pass. Created for this portfolio to demonstrate a coordinated design direction.</p></div><fieldset class="palette-picker"><legend>TRY A COLOR DIRECTION</legend><button type="button" data-color="electric" aria-pressed="true"><i></i>Electric</button><button type="button" data-color="citrus" aria-pressed="false"><i></i>Citrus</button><button type="button" data-color="coral" aria-pressed="false"><i></i>Coral</button></fieldset></div>
-        <div class="studio-details">
-          <article class="motion-study"><div class="study-label"><span>02 / MOTION EXPLORATION</span><span>CONCEPT</span></div><div class="kinetic-art" role="img" aria-label="Animated geometric study with rotating petals and the words Shape Shift"><div class="kinetic-flower" aria-hidden="true"><i></i><i></i><i></i><i></i></div><strong>SHAPE<br><em>SHIFT.</em></strong></div><p>Form, rhythm, repetition.<br>A little movement changes everything.</p></article>
-          <article class="design-toolkit"><span class="toolkit-kicker">FROM IDEA TO FINAL FRAME</span><h3>A creative<br>toolkit.</h3><div class="tool-list"><div><strong><b class="tool-monogram figma-mark">F</b>Figma</strong><span>Layouts &amp; systems</span></div><div><strong><b class="tool-monogram">Ai</b>Illustrator</strong><span>Vector &amp; identity</span></div><div><strong><b class="tool-monogram">Ps</b>Photoshop</strong><span>Image &amp; composition</span></div><div><strong><b class="tool-monogram">Ae</b>After Effects</strong><span>Motion exploration</span></div><div><strong><b class="tool-monogram">Ca</b>Canva</strong><span>Campaign formats</span></div></div><a href="#contact">Have a visual brief? Let’s talk <span>↗</span></a></article>
-        </div>
-      </section>
-
-      <section class="journey section section-ink" id="journey">
-        <div class="section-kicker">MY JOURNEY</div>
-        <div class="section-intro">
-          <h2>Learning by<br>Building</h2>
-          <p>Evidence of learning in public: products shipped, competitions converted into working systems, open-source contributions merged, and ideas carried into production.</p>
-        </div>
-
-        <div class="achievement-board" aria-label="Selected achievements">
-          <article><strong>1st</strong><span>DESIGNTANK 2026</span><p>AI Startup Design Challenge</p></article>
-          <article><strong>3rd</strong><span>RUNNER-UP</span><p>TIT Srijan · Top 10 of 380+ teams</p></article>
-          <article><strong>TOP 20</strong><span>BUILDVERSE 2026</span><p>National deep-tech finalist</p></article>
-          <article><strong>1,200+</strong><span>BIOTHON</span><p>Participants · Grand Finale finalist</p></article>
-          <article><strong>2</strong><span>MERGED PRs</span><p>GSSoC 2026 open source</p></article>
-        </div>
-
-        <div class="journey-list">
-          <article class="journey-current"><div class="journey-year">NOW <span class="live-dot"></span></div><div><span>CREATIVE &amp; VISUAL DESIGN INTERN</span><h3>Designing at Growth Square</h3><p>Working as a graphic designer within a community of students and makers turning ideas into real products. Bringing engineering curiosity into visual communication.</p><a class="journey-inline-link" href="https://www.growthsq.in/" target="_blank" rel="noreferrer">Growth Square ↗</a></div><img src="assets/growthsquare-logo.png" width="44" height="44" alt="Growth Square" loading="lazy"></article>
-          <article><div class="journey-year">2024—28</div><div><span>EDUCATION</span><h3>B.Tech in Computer Science Engineering</h3><p>AI & ML specialization at Baderia Global Institute of Engineering and Management, Jabalpur.</p></div><i>01</i></article>
-          <article><div class="journey-year">2026—NOW</div><div><span>FOUNDER EXPERIENCE</span><h3>Building Weburate with Aanya Jain</h3><p>Co-building a web studio for small businesses; delivered its first production client platform for Manu's Mom's Cake with ordering flows, live estimates, local SEO, and mobile-first UX.</p><a class="journey-inline-link" href="https://weburate.online/" target="_blank" rel="noreferrer">Weburate ↗</a><a class="journey-inline-link" href="https://www.linkedin.com/in/aanya1407/" target="_blank" rel="noreferrer">Aanya Jain ↗</a></div><i>02</i></article>
-          <article><div class="journey-year">2026</div><div><span>WINNER · PRODUCT</span><h3>DESIGNTANK 1st Place — DabbaDoc</h3><p>Turned a preventive food-health product into a complete startup case across product strategy, business model, branding, marketing, and pitch.</p></div><i>03</i></article>
-          <article><div class="journey-year">2026</div><div><span>PODIUM · BUILD WITH AI</span><h3>TIT Srijan 3rd Runner-Up — LearnLens</h3><p>Built and pitched an LMS-native RAG learning companion in 24 hours; advanced from 380+ teams to the Top 57, Top 10, and final podium.</p></div><i>04</i></article>
-          <article><div class="journey-year">2026</div><div><span>NATIONAL FINALIST</span><h3>BIOTHON, BuildVerse & Global Buildathon</h3><p>Reached the BIOTHON Grand Finale from 1,200+ registered participants, placed in BuildVerse's Top 20 with CityPramaan, and advanced with SealPay at Global Buildathon.</p></div><i>05</i></article>
-          <article><div class="journey-year">2026</div><div><span>OPEN SOURCE</span><h3>GSSoC contributor with merged production work</h3><p>Shipped two merged pull requests: an end-to-end cancellation pipeline for Heliox-OS and IndexedDB workout persistence for spectrax_1.</p><a class="journey-inline-link" href="https://lnkd.in/gpuzpQ96" target="_blank" rel="noreferrer">GSSoC profile ↗</a></div><i>06</i></article>
-          <article><div class="journey-year">2026</div><div><span>BUILDING &amp; RECOGNITION</span><h3>Agents, healthcare, fintech & civic systems</h3><p>Built MedTriage, EarnIQ, Bharat Chunav Mitra, and AI safety workflows; selected for GSSoC, Social Summer of Code, and Nexus Spring of Code, with participation across national AI and innovation programs.</p></div><i>07</i></article>
-          <article><div class="journey-year">ONGOING</div><div><span>PROBLEM SOLVING</span><h3>190+ algorithmic problems</h3><p>Practicing across LeetCode and Codeforces with work spanning graphs, dynamic programming, greedy methods, and binary search.</p></div><i>08</i></article>
-        </div>
-      </section>
-
-      <section class="contact section" id="contact">
-        <div class="contact-top"><span>HAVE SOMETHING IN MIND?</span><span>JABALPUR, INDIA · AVAILABLE REMOTELY</span></div>
-        <div class="contact-layout">
-          <div class="contact-copy">
-            <h2>Let's Make<br>It <em>Real.</em></h2>
-            <p>Tell me what you're building, the visual identity you have in mind, or the role you're hiring for. I usually respond within one working day.</p>
-            <div class="contact-direct">
-              <a href="https://wa.me/916264449774?text=Hi%20Viraj%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noreferrer"><span>WA</span><div><small>Fastest response</small><strong>WhatsApp</strong><em>+91 62644 49774</em></div><b>↗</b></a>
-              <a href="https://www.instagram.com/virajkvk/" target="_blank" rel="noreferrer"><span>IG</span><div><small>Send a direct message</small><strong>Instagram</strong><em>@virajkvk</em></div><b>↗</b></a>
-              <a href="mailto:virajvishwakarma672@gmail.com"><span>EM</span><div><small>For detailed enquiries</small><strong>Email</strong><em>virajvishwakarma672@gmail.com</em></div><b>↗</b></a>
-            </div>
-          </div>
-
-          <form class="contact-form" id="enquiry-form" name="portfolio-enquiry" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
-            <input type="hidden" name="form-name" value="portfolio-enquiry">
-            <input type="hidden" name="subject" data-remove-prefix value="New portfolio enquiry (%{submissionId})">
-            <p class="form-trap"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-            <div class="form-heading"><span>DIRECT ENQUIRY</span><strong>Send the details</strong><p>Send a project brief here, or continue directly in Gmail.</p></div>
-            <div class="form-row">
-              <label><span>Your name *</span><input type="text" name="name" autocomplete="name" placeholder="Full name" maxlength="120" required></label>
-              <label><span>Email address *</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required></label>
-            </div>
-            <label><span>What would you like to discuss?</span><select name="enquiry-type"><option value="Client website">A website or client project</option><option value="Graphic design">Graphic design or an event identity</option><option value="Motion design">Motion graphics or a social campaign</option><option value="AI/ML opportunity">An AI/ML opportunity</option><option value="Software role">A software engineering role</option><option value="Collaboration">A collaboration</option><option value="Other">Something else</option></select></label>
-            <label><span>Tell me about it *</span><textarea name="message" rows="5" maxlength="5000" placeholder="A short overview, timeline, and the best way to continue..." required></textarea></label>
-            <button type="submit">Send enquiry <span>↗</span></button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            <a class="gmail-fallback" id="gmail-compose" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=virajvishwakarma672%40gmail.com" target="_blank" rel="noopener noreferrer">Prefer Gmail? Open a draft <span>↗</span></a>
-            <p class="form-privacy">Your details are used to respond to your enquiry. The form is processed by Netlify.</p>
-          </form>
-        </div>
-        <div class="contact-footer"><div><a href="https://github.com/virajkvk18" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/viraj-kumar-vishwakarma-607a5533b/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://leetcode.com/u/Virajkvk/" target="_blank" rel="noreferrer">LeetCode ↗</a></div><span>© <b id="year"></b> VIRAJ KUMAR VISHWAKARMA</span></div>
-      </section>
+  <!-- Opening: draw a loop to step in -->
+  <div id="gate" role="group" aria-label="Opening gesture">
+    <p id="boot" aria-hidden="true"><span id="boot-count">00</span><i>booting human_in_the_loop</i></p>
+    <div id="gate-hint">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <path id="loop-guide" pathLength="1" d="M46 36 L100 168 L154 36"/>
+      </svg>
+      <h1>Draw a V</h1>
+      <p>V for Viraj. Human in the loop.</p>
     </div>
-  </main>
+    <button type="button" id="skip-gesture">Enter without drawing ↗</button>
+  </div>
 
-  <noscript><style>.intro-loader{display:none}</style></noscript>
-  <script src="script.js" defer></script>
+  <!-- Story lines, shown by scroll position -->
+  <div id="story" aria-live="off">
+    <p class="line is-title" data-ch="reach" data-from="-1" data-to="0.1"><i>They</i> said</p>
+    <p class="line is-tl" data-ch="reach" data-from="0.15" data-to="0.5"><i>that</i> AI</p>
+    <p class="line is-br" data-ch="reach" data-from="0.25" data-to="0.5"><i>will</i> take</p>
+    <p class="line is-mid" data-ch="reach" data-from="0.64" data-to="0.93"><i>your</i> job.</p>
+
+    <p class="line is-title" data-ch="red" data-from="0.02" data-to="0.085"><i>But</i></p>
+    <p class="line is-title" data-ch="red" data-from="0.1" data-to="0.19"><i>look</i> closer.</p>
+    <p class="line is-top" data-ch="red" data-from="0.22" data-to="0.34">Six rules I <em>work by.</em></p>
+    <p class="line is-low is-chip" data-ch="red" data-from="0.64" data-to="0.8">So the old headlines <em>burn.</em></p>
+    <p class="line is-say" data-ch="red" data-from="0.86" data-to="1.2">AI won't take your job.<small>A person who works with AI will. So I became that person.</small></p>
+
+    <p class="line" data-ch="storm" data-from="0.13" data-to="0.3"><span class="mono">Chapter 03 · The noise</span>Everyone is drowning in the noise.</p>
+    <p class="line" data-ch="storm" data-from="0.31" data-to="0.5">Hype. Fear. <em>Hallucination.</em></p>
+    <p class="line is-top" data-ch="storm" data-from="0.62" data-to="0.97">I turn the noise into systems.<small>The machine does the heavy lifting. I do the thinking.</small></p>
+
+    <p class="line is-top" data-ch="outro" data-from="0.12" data-to="1.2">Let's make it <em>real.</em></p>
+  </div>
+
+  <button type="button" id="hold" class="hold" hidden aria-label="Hold to continue">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="hold-track" cx="32" cy="32" r="29"/><circle class="hold-fill" cx="32" cy="32" r="29" pathLength="1"/></svg>
+    <span id="hold-label">Tap<br>hold</span>
+  </button>
+  <p id="scroll-hint" hidden>Scroll ↓</p>
+
+  <!-- Projects -->
+  <section id="projects" class="panel" hidden aria-label="Projects">
+    <p class="mono chapter-tag">Chapter 04 · The work</p>
+    <div class="wheel" aria-hidden="true"></div>
+    <div class="project-info" aria-live="polite">
+      <p class="project-tags mono"></p>
+      <h2 class="project-name"></h2>
+      <p class="project-tagline"></p>
+      <p class="project-metric"><b></b><span></span></p>
+      <div class="project-actions">
+        <button type="button" class="btn" id="project-open">Discover project →</button>
+        <button type="button" class="btn is-ghost" id="project-next"><span id="project-count">01 / 06</span> Next →</button>
+      </div>
+    </div>
+    <p class="project-credit mono">Human directs · machine assists</p>
+  </section>
+
+  <!-- Design studio -->
+  <section id="design" class="panel" hidden aria-label="Design studio">
+    <p class="mono chapter-tag">Chapter 05 · The other hand</p>
+    <div class="design-head">
+      <h2>I build with code. I communicate with <em>design.</em></h2>
+      <p class="design-lead">Thumbnails, brand systems, event identities and merch. The half of the work no model gets to decide.</p>
+      <a class="btn" href="/virajgraphicdesigner/">Step inside the design studio →</a>
+    </div>
+    <p class="design-caption mono" aria-live="polite"></p>
+  </section>
+
+  <!-- Journey -->
+  <section id="journey" class="panel" hidden aria-label="Journey">
+    <p class="mono chapter-tag">Chapter 06 · Learning by building</p>
+    <div class="journey-card" aria-live="polite">
+      <p class="journey-when mono"></p>
+      <p class="journey-kicker mono"></p>
+      <h2></h2>
+      <p class="journey-text"></p>
+      <a class="journey-link" target="_blank" rel="noopener" hidden></a>
+    </div>
+    <ol class="journey-dots" aria-hidden="true"></ol>
+  </section>
+
+  <!-- Anatomy plate -->
+  <section id="anatomy" class="panel" hidden aria-labelledby="anatomy-title">
+    <header class="plate-head">
+      <p class="mono">Plate I · Anatomy of a builder</p>
+      <h2 id="anatomy-title">Human by design. <em>Automated by choice.</em></h2>
+      <p class="plate-bio">I'm Viraj, an AI-native product builder: a Computer Science undergraduate specializing in AI &amp; Machine Learning, and Creative Executive at idk?. AI made writing code cheap. Taste, debugging and knowing what to build became the valuable part, so that is where I spend my time.</p>
+    </header>
+    <svg class="plate-lines" aria-hidden="true"></svg>
+    <ul class="plate-notes"></ul>
+  </section>
+
+  <!-- Tall spacer: its height is the length of the story -->
+  <main id="track" aria-hidden="true"></main>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="contact-inner">
+      <p class="mono">Jabalpur, India · available remotely</p>
+      <h2 id="contact-title">Have something in mind?</h2>
+      <p class="contact-lead">Tell me what you're building, the visual identity you have in mind, or the role you're hiring for. I usually respond within one working day.</p>
+      <div class="contact-grid">
+        <ul class="contact-links">
+          <li><a href="https://wa.me/916264449774?text=Hi%20Viraj%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><span class="mono">Fastest response</span>WhatsApp ↗</a></li>
+          <li><a href="https://www.instagram.com/virajkvk/" target="_blank" rel="noopener"><span class="mono">Direct message</span>Instagram @virajkvk ↗</a></li>
+          <li><a href="mailto:virajvishwakarma672@gmail.com"><span class="mono">Detailed enquiries</span>virajvishwakarma672@gmail.com ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/virajkvk/" target="_blank" rel="noopener"><span class="mono">Professional</span>LinkedIn ↗</a></li>
+          <li><a href="https://github.com/virajkvk18" target="_blank" rel="noopener"><span class="mono">Code</span>GitHub ↗</a></li>
+        </ul>
+        <form id="enquiry-form" name="portfolio-enquiry" method="POST" action="https://formsubmit.co/virajvishwakarma672@gmail.com" novalidate>
+          <label>Your name *<input name="name" type="text" autocomplete="name" required></label>
+          <label>Email address *<input name="email" type="email" autocomplete="email" required></label>
+          <label>What would you like to discuss?
+            <select name="enquiry-type">
+              <option>A website or client project</option>
+              <option>Graphic design or an event identity</option>
+              <option>Motion graphics or a social campaign</option>
+              <option>An AI/ML opportunity</option>
+              <option>A software engineering role</option>
+              <option>A collaboration</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Tell me about it *<textarea name="message" rows="4" required></textarea></label>
+          <button type="submit" class="btn">Send enquiry ↗</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+      <footer>
+        <span>© Viraj Kumar Vishwakarma</span>
+        <a href="/virajgraphicdesigner/">Design studio ↗</a>
+        <a href="https://github.com/virajkvk18" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/virajkvk/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button type="button" id="replay">Back to the start ↑</button>
+      </footer>
+    </div>
+  </section>
+
+  <section id="project-page" hidden aria-label="Project" tabindex="-1">
+    <button type="button" class="btn is-ghost" id="project-close">← Close</button>
+    <div class="project-body"></div>
+  </section>
+
+  <noscript><p class="noscript">This portfolio is an interactive 3D story and needs JavaScript. You can still see the <a href="/virajgraphicdesigner/">design studio</a> or email <a href="mailto:virajvishwakarma672@gmail.com">virajvishwakarma672@gmail.com</a>.</p></noscript>
 </body>
 </html>

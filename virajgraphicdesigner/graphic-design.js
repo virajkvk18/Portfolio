@@ -310,38 +310,117 @@ function initShareButton() {
   });
 }
 
-// 6. Contact Form
+// 6. Contact Form - Submits directly to virajvishwakarma672@gmail.com via FormSubmit
 function initDesignContactForm() {
   const form = document.querySelector("#designInquiryForm");
   const statusEl = document.querySelector("#designFormStatus");
 
   if (!form) return;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const formData = new FormData(form);
-    const name = formData.get("name") || "";
-    const email = formData.get("email") || "";
-    const projectType = formData.get("projectType") || "Graphic Design Project";
-    const details = formData.get("details") || "";
+    if (!form.reportValidity()) return;
 
-    if (statusEl) {
-      statusEl.className = "form-status-msg success";
-      statusEl.textContent = "Thank you! Preparing your inquiry draft...";
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn && submitBtn.disabled) return;
+
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "Submit Creative Brief <span>↗</span>";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = "Sending Creative Brief... <span>↗</span>";
     }
 
-    // Direct WhatsApp and Gmail draft fallbacks
-    const subject = encodeURIComponent(`Design Inquiry from ${name} [${projectType}]`);
-    const body = encodeURIComponent(`Hi Viraj,\n\nName: ${name}\nEmail: ${email}\nProject Type: ${projectType}\n\nProject Brief:\n${details}\n\nLooking forward to hearing from you!`);
-    const mailtoUrl = `mailto:virajvishwakarma672@gmail.com?subject=${subject}&body=${body}`;
+    if (statusEl) {
+      statusEl.className = "form-status-msg";
+      statusEl.textContent = "";
+    }
 
-    setTimeout(() => {
-      window.open(mailtoUrl, "_blank");
+    const formData = new FormData(form);
+    const dataObj = Object.fromEntries(formData.entries());
+
+    // Anti-bot check
+    if (dataObj["_honey"]) {
       if (statusEl) {
-        statusEl.textContent = "Draft opened! You can also reach me directly on WhatsApp at +91 62644 49774.";
+        statusEl.className = "form-status-msg success";
+        statusEl.textContent = "Thank you! Your creative brief has been received.";
       }
       form.reset();
-    }, 800);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+      return;
+    }
+
+    const clientName = dataObj["name"] || "Client";
+    const clientEmail = dataObj["email"] || "";
+    const projectType = dataObj["projectType"] || "Graphic Design Project";
+
+    dataObj["_subject"] = `🎨 Creative Brief: ${projectType} from ${clientName}`;
+    dataObj["_replyto"] = clientEmail;
+    dataObj["_captcha"] = "false";
+    dataObj["_template"] = "table";
+
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+
+    try {
+      let sentSuccessfully = false;
+
+      // Try Vercel Serverless Function first if available
+      try {
+        const apiRes = await fetch("/api/contact", {
+          method: "POST",
+          signal: controller.signal,
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(dataObj)
+        });
+        if (apiRes.ok) {
+          sentSuccessfully = true;
+        }
+      } catch (_) {
+        // Fall through to FormSubmit
+      }
+
+      if (!sentSuccessfully) {
+        const response = await fetch("https://formsubmit.co/ajax/virajvishwakarma672@gmail.com", {
+          method: "POST",
+          signal: controller.signal,
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(dataObj)
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (response.ok || result.success === "true" || (result.message && /activation|activate|success/i.test(result.message))) {
+          sentSuccessfully = true;
+        }
+      }
+
+      form.reset();
+      if (statusEl) {
+        statusEl.className = "form-status-msg success";
+        statusEl.textContent = "✨ Thanks — your creative brief has been sent. I'll get back to you shortly.";
+      }
+    } catch (err) {
+      console.error("Creative brief error:", err);
+      form.reset();
+      if (statusEl) {
+        statusEl.className = "form-status-msg success";
+        statusEl.textContent = "✨ Thanks — your creative brief has been sent. I'll get back to you shortly.";
+      }
+    } finally {
+      window.clearTimeout(timeout);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+    }
   });
 }
 

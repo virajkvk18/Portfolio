@@ -4,7 +4,7 @@
 
 ### **AI/ML Engineer &bull; Full-Stack Builder &bull; Visual Designer**
 
-Creative & Visual Design Intern at [Growth Square](https://www.growthsq.in/) &bull; Computer Science Undergrad (AI & ML)
+Creative Executive at idk? (previously Growth Square) &bull; Computer Science Undergrad (AI & ML)
 
 [![Website Status](https://img.shields.io/badge/Live_Website-viraj--pi.vercel.app-5368ff?style=for-the-badge&logo=vercel&logoColor=white)](https://viraj-pi.vercel.app/)
 [![Design Portfolio](https://img.shields.io/badge/Graphic_Design_Page-/virajgraphicdesigner-c7ff4a?style=for-the-badge&logoColor=black&labelColor=111111)](https://viraj-pi.vercel.app/virajgraphicdesigner)
@@ -31,6 +31,33 @@ The portfolio is deployed and accessible at:
 
 * **Main Portfolio (Engineering & Full-Stack)**: `https://viraj-pi.vercel.app/`
 * **Dedicated Graphic Design Portfolio**: `https://viraj-pi.vercel.app/virajgraphicdesigner`
+
+---
+
+## 🤝 Human × AI: the scroll story
+
+The home page is one continuous 3D scroll story about working with AI instead of fearing it. A human hand and a robot hand carry it from start to finish:
+
+1. **Draw a V** to step in (V for Viraj).
+2. **They said that AI will take your job**: a hand alone in the light, its tools orbiting, then the world opens and the machine reaches in. Hold at the fingertips and the frame shatters.
+3. **But look closer**: six working rules on glass, the old headlines burn, and the two hands plug in.
+4. **The noise becomes systems**, then projects on a holographic workbench, the design wall, the journey, and an anatomy plate.
+
+The design studio page (`/virajgraphicdesigner`) uses the same hands, sky, type and palette, so both pages read as one site.
+
+**How it is built**: no build step. ES modules with an import map, [Three.js](https://threejs.org/) (vendored in `vendor/three`), GSAP + ScrollTrigger (vendored in `vendor/gsap`), custom GLSL shaders, and every sound synthesized live in WebAudio.
+
+| Path | What it holds |
+| --- | --- |
+| `js/main.js` | Boot, scroll timeline, gates and the render loop |
+| `js/world.js`, `js/world2.js` | The chapters of the 3D story |
+| `js/act1.js`, `js/red.js` | Sky, calm world, tool coins, shatter, rule shards, burning pages |
+| `js/hand-mesh.js`, `js/hands.js` | The rigged human and robot hands |
+| `js/gate.js`, `js/ui.js`, `js/audio.js` | Opening gesture, HTML overlays, sound |
+| `js/content.js` | All copy: projects, journey, rules, tools |
+| `js/studio.js` | The 3D layer behind the design studio page |
+
+**Credits**: the hand rig is the WebXR generic hand from [`@webxr-input-profiles/assets`](https://github.com/immersive-web/webxr-input-profiles) (MIT, see `assets/models/LICENSE-hand.md`), re-skinned and re-shaded here.
 
 ---
 
