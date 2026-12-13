@@ -1,29 +1,14 @@
 // Every sound on this site is synthesized live with the Web Audio API.
-// There are no audio files: pads, risers, shatters and blips are all built
-// from oscillators and filtered noise, so the score is unique to this site.
+// There are no audio files and no background music: only short effects
+// (risers, shatters, blips) built from oscillators and filtered noise,
+// each one fired by something the visitor does or sees.
 
 let ctx = null;
-let master, wet, padGain, padFilter, noiseGain, noiseFilter, tremolo, tremDepth;
-let padOsc = [];
+let master, wet;
 let muted = true;
-let scene = "";
 let noiseBuf = null;
 let drawNode = null;
 let holdNode = null;
-let pingTimer = 0;
-
-const SCENES = {
-  gate: { notes: [55, 82.4, 110, 164.8], cutoff: 420, noise: 0.012, nf: 500, trem: 0, vol: 0.5 },
-  reach: { notes: [73.4, 110, 146.8, 220], cutoff: 760, noise: 0.008, nf: 900, trem: 0, vol: 0.55 },
-  red: { notes: [69.3, 98, 138.6, 207.6], cutoff: 1100, noise: 0.03, nf: 1800, trem: 5.5, vol: 0.6 },
-  tunnel: { notes: [61.7, 123.5, 185, 246.9], cutoff: 2400, noise: 0.06, nf: 3200, trem: 9, vol: 0.6 },
-  storm: { notes: [49, 73.4, 98, 138.6], cutoff: 520, noise: 0.07, nf: 700, trem: 0.4, vol: 0.6 },
-  projects: { notes: [87.3, 130.8, 174.6, 261.6], cutoff: 1300, noise: 0.006, nf: 2400, trem: 0, vol: 0.5, pings: [523.3, 587.3, 698.5, 784, 880, 1046.5] },
-  design: { notes: [98, 147, 196, 247], cutoff: 1500, noise: 0.005, nf: 2600, trem: 0, vol: 0.5, pings: [587.3, 740, 880, 987.8, 1174.7] },
-  journey: { notes: [82.4, 123.5, 164.8, 246.9], cutoff: 1200, noise: 0.006, nf: 2000, trem: 0, vol: 0.5, pings: [659.3, 740, 987.8, 1108.7] },
-  anatomy: { notes: [65.4, 98, 130.8, 196], cutoff: 900, noise: 0.004, nf: 1600, trem: 0, vol: 0.5 },
-  outro: { notes: [65.4, 98, 164.8, 246.9], cutoff: 1500, noise: 0.004, nf: 1800, trem: 0, vol: 0.55 },
-};
 
 function makeNoise() {
   const len = ctx.sampleRate * 2;
@@ -68,75 +53,11 @@ function init() {
   wet.gain.value = 0.4;
   wet.connect(reverb).connect(master);
 
-  // pad: four detuned voices -> lowpass -> tremolo -> out
-  padFilter = ctx.createBiquadFilter();
-  padFilter.type = "lowpass";
-  padFilter.frequency.value = 400;
-  padFilter.Q.value = 0.7;
-  padGain = ctx.createGain();
-  padGain.gain.value = 0;
-  tremolo = ctx.createOscillator();
-  tremolo.frequency.value = 0.01;
-  tremDepth = ctx.createGain();
-  tremDepth.gain.value = 0;
-  tremolo.connect(tremDepth).connect(padGain.gain);
-  tremolo.start();
-  padFilter.connect(padGain);
-  padGain.connect(master);
-  padGain.connect(wet);
-  for (let i = 0; i < 4; i++) {
-    const a = ctx.createOscillator();
-    const b = ctx.createOscillator();
-    a.type = i % 2 ? "triangle" : "sawtooth";
-    b.type = "sine";
-    a.detune.value = -6 + i * 4;
-    b.detune.value = 7 - i * 3;
-    const g = ctx.createGain();
-    g.gain.value = i === 0 ? 0.22 : 0.13;
-    a.connect(g);
-    b.connect(g);
-    g.connect(padFilter);
-    a.start();
-    b.start();
-    padOsc.push([a, b]);
-  }
-
-  // air: looping filtered noise bed
-  const n = ctx.createBufferSource();
-  n.buffer = noiseBuf;
-  n.loop = true;
-  noiseFilter = ctx.createBiquadFilter();
-  noiseFilter.type = "bandpass";
-  noiseFilter.frequency.value = 600;
-  noiseFilter.Q.value = 0.6;
-  noiseGain = ctx.createGain();
-  noiseGain.gain.value = 0;
-  n.connect(noiseFilter).connect(noiseGain);
-  noiseGain.connect(master);
-  noiseGain.connect(wet);
-  n.start();
-
   document.addEventListener("visibilitychange", () => {
     if (!ctx) return;
     if (document.hidden) ctx.suspend();
     else if (!muted) ctx.resume();
   });
-}
-
-function applyScene() {
-  if (!ctx) return;
-  const s = SCENES[scene] || SCENES.gate;
-  const t = ctx.currentTime;
-  padOsc.forEach(([a, b], i) => {
-    a.frequency.setTargetAtTime(s.notes[i], t, 0.9);
-    b.frequency.setTargetAtTime(s.notes[i] * 2, t, 0.9);
-  });
-  padFilter.frequency.setTargetAtTime(s.cutoff, t, 0.8);
-  padGain.gain.setTargetAtTime(s.vol * 0.5, t, 0.8);
-  noiseGain.gain.setTargetAtTime(s.noise * 3, t, 0.8);
-  noiseFilter.frequency.setTargetAtTime(s.nf, t, 0.8);
-  tremolo.frequency.setTargetAtTime(Math.max(0.01, s.trem), t, 0.3);
-  tremDepth.gain.setTargetAtTime(s.trem ? s.vol * 0.16 : 0, t, 0.5);
 }
 
 function env(g, peak, attack, decay, t = ctx.currentTime) {
@@ -201,7 +122,6 @@ export const audio = {
     muted = false;
     ctx.resume();
     master.gain.setTargetAtTime(0.8, ctx.currentTime, 0.3);
-    applyScene();
     return true;
   },
   disable() {
@@ -213,24 +133,9 @@ export const audio = {
     audio.disable();
     return false;
   },
-  setScene(name) {
-    if (name === scene) return;
-    scene = name;
-    applyScene();
-  },
-  /** Call every frame: sparse melodic pings in the calmer scenes. */
-  tick(dt) {
-    if (!ctx || muted) return;
-    const s = SCENES[scene];
-    if (!s || !s.pings) return;
-    pingTimer -= dt;
-    if (pingTimer <= 0) {
-      pingTimer = 1.4 + Math.random() * 3.2;
-      const f = s.pings[(Math.random() * s.pings.length) | 0];
-      tone(f, { type: "sine", peak: 0.035, attack: 0.01, decay: 1.6, send: 1 });
-      tone(f * 2.01, { type: "sine", peak: 0.012, attack: 0.01, decay: 0.9, send: 1 });
-    }
-  },
+  /** Kept for callers; there is no background score to switch any more. */
+  setScene() {},
+  tick() {},
 
   // --- gesture ---
   drawStart() {
